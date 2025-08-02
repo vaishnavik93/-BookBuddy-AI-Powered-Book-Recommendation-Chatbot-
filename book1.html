@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookBuddy - AI Book Recommender</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+    .container {
+      padding: 40px;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .genre-section {
+      margin-bottom: 50px;
+    }
+    .book-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .book-item {
+      text-align: center;
+      max-width: 150px;
+    }
+    .book-item img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #000;
+    }
+    .book-item a {
+      text-decoration: none;
+      color: #f8f8f8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Welcome to BookBuddy 📚</h1>
+    <p style="text-align: center;">Discover amazing books by genre, mood, trending titles, or random surprises!</p>
+
+    <!-- Sections dynamically inserted by system below -->
+
+    <script>
+      const sections = [
+        {
+          title: "💖 Romance",
+          books: [
+            { title: "Me Before You", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1357108762i/15507958.jpg", link: "https://www.goodreads.com/book/show/15507958-me-before-you" },
+            { title: "The Rosie Project", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt76X5B5qIIy6tV3y5OvVc7cxcNi6-X6-vR4E0nhFTKQ6nvaL_WvPzv_lclUKbuf1EidI&usqp=CAU", link: "https://www.amazon.com/s?k=the+rosie+project&i=digital-text&ref=nb_sb_noss" },
+            { title: "It Ends with Us", img: "https://m.media-amazon.com/images/I/71XEd-5VDhL._UF1000,1000_QL80_.jpg", link: "https://www.amazon.com/Ends-Us-Novel-Colleen-Hoover-ebook/dp/B0176M3U10/ref=sr_1_1?crid=3Q0RX47SK1YXH&dib=eyJ2IjoiMSJ9.s1ylvOWuqu60esJuHvy8SaRkJMJWPiPz-vOhVA_tsVXejgDzoKmlM1hIEYlgIUhd_xZ" },
+            { title: "The Hating Game", img: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1481566824l/27213238.jpg", link: "https://www.goodreads.com/book/show/27213238-the-hating-game" },
+            { title: "Beach Read", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1589881197i/52867387.jpg", link: "https://www.goodreads.com/book/show/52867387-beach-read" }
+          ]
+        },
+        {
+          title: "🧙‍♂️ Fantasy",
+          books: [
+            { title: "Fourth Wing", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyZtivnce1xcw2n9m8bX8Oa8Nx2-8cERaOxA&s", link: "https://www.amazon.com/Fourth-Wing-Empyrean-Book-1-ebook/dp/B0BGDM197Q/ref=sr_1_1?dib=eyJ2IjoiMSJ9.7nLyuuBrKxh5VkwHHzCSmimljI9SDzv9yfXnS6VII_5jwhhIA5kFyNDsHcoIOQ8VR_okpyZFdYKA9b4HV2tAp9g8p7boxeg5HcUijffqEy7LKFLdEaU4bRkOEoHS5vw4qjoFbeYsn1fn6AEBZsqd74GCK5yR0WVvsCd-kwwl2SPKHWEgtrMkeScKAtrGMJ-3t1zMNqb37Plu56j1JNCszKjkiZ6e8ljwflcYT_Kmy1Y.ybNnKM4R8Y1EMDuPnNY4vO3JtpHH9AuDrY8tmNL7B3I&dib_tag=se&keywords=fourth+wing&qid=1753812555&s=digital-text&sr=1-1" },
+            { title: "A Court of Thorns and Roses", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1620324329i/50659467.jpg", link: "https://www.goodreads.com/book/show/50659467-a-court-of-thorns-and-roses" },
+            { title: "Harry Potter Series", img: "https://m.media-amazon.com/images/I/81t2CVWEsUL._SY466_.jpg", link: "https://www.amazon.com/Harry-Potter-Goblet-Fire-Rowling-ebook/dp/B0192CTMUU/ref=sr_1_1?crid=3N2A9K4VR2WDJ&dib=eyJ2IjoiMSJ9.zIDuTxDoVYKPiaGFtE6NG10ou0VxxAtXPI7WOG-jDyVyitUBFzJROMU8SdFUnsEIOdXkn80Ij8jksC399ZK7KlGB7ocXUp17YPK56Xp0xtLTcXHf6jUUcUE6zZpajydMapxDCgBUC7xv1APjxEsd9U7vrw6Mmnk69RUQHyT2uJEWIouchXOJxg0Y6UqPqUFeG27tWStNKXQXUM0PdwSDs1cFD9QGcQvC9KMgWmvlWkA.X1E10ALDVhvwmjqExWNzbCWOl6txuKs6-qaI6mqQ6gM&dib_tag=se&keywords=harry+potter+and+the+goblet+of+fire&qid=1753813427&s=digital-text&sprefix=harry+potter+and+the+goblet+of+fire%2Cdigital-text%2C918&sr=1-1" },
+            { title: "Shadow and Bone", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-878vWESPT7uslhUTt2oRar0cRyIGVZY2Aw&s", link: "https://www.goodreads.com/book/show/37834723-shadow-and-bone" }
+          ]
+        },
+        {
+          title: "🕵️ Thriller",
+          books: [
+            { title: "Gone Girl", img: "https://m.media-amazon.com/images/I/71DD0CjO86L._UF1000,1000_QL80_.jpg", link: "https://www.amazon.com/dp/B006LSZECO" },
+            { title: "The Girl on the Train", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1748242265i/22557272.jpg", link: "https://en.wikipedia.org/wiki/The_Girl_on_the_Train_(novel)" },
+            { title: "The Silent Patient", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRZKRYwK-lWX0_AKS3jH4b4HYblz0bIm3RUg&s", link: "https://www.amazon.com/dp/B07D2C6J4K" }
+          ]
+        },
+        {
+          title: "📖 Biography",
+          books: [
+            { title: "Steve Jobs", img: "https://m.media-amazon.com/images/I/81VStYnDGrL._SY466_.jpg", link: "https://www.amazon.com/Steve-Jobs-Walter-Isaacson-ebook/dp/B004W2UBYW/ref=sr_1_2?dib=eyJ2IjoiMSJ9.XwowP0iE0tRqqzrQqKLbzN6YGhVUAz7iVo9DaJKLlEvEyhlkiKA0ro1KeD3DEB9MpDuSQ-dwZXq3VRk6mCEgskWlJuZD3vIUxb0IO8j6angfWN-gMGjZzsjtPv3mAC7ZfBieygP2wgoQEOLag4iMEFeOnctsPDdX7sxOwa9vcWEZ6SYy5fmh09RNQbNpwEXudGfnc79b28YlXAXpK0b29vw48Zvmp_GnYoA5bgDoRb0.MHZi8_7wDW1Y1_M3QfSZ4tP5i6bQironnwPA6xBGl_E&dib_tag=se&keywords=steve+jobs&qid=1753815616&s=digital-text&sr=1-2" },
+            { title: "Becoming", img: "https://m.media-amazon.com/images/I/81h2gWPTYJL._SY466_.jpg", link: "https://www.amazon.com/dp/B079ZYWJJ8" },
+            { title: "Educated", img: "https://m.media-amazon.com/images/I/81WojUxbbFL._SY466_.jpg", link: "https://www.amazon.com/dp/B072BLVM83" }
+          ]
+        },
+        {
+          title: "⏳ Historical Fiction",
+          books: [
+            { title: "The Book Thief", img: "https://m.media-amazon.com/images/I/81YPgi4vpDL._SY466_.jpg", link: "https://www.amazon.com/Book-Thief-Markus-Zusak-ebook/dp/B000XUBFE2/ref=sr_1_1?dib=eyJ2IjoiMSJ9.6RJ7VTGRoxLN53a7yDzAx00qeRTluKydeRuFTgqJeqBS2vDVenAPOHjxMermXHxsqXOIv-XAl3a0FXzik7tLW93uOUHNK7-kI6uCrufsJVKe_NRHGXz4wkC5rldaKRp3rG8NgUh7XI0AuY3ZajbPctmLXC_w6kltlQEW7NuqrqTBOW7NNsGUHqtw8pc2k-lkkdSw_mq4zZw275F8wONx0pxa96a_ts9Nj0MxLILBB6k.75F88z3CuGAspqAVgG_3xqC7h4CiDO6zQR9GBTJJXBo&dib_tag=se&keywords=the+book+thief&qid=1753815861&s=digital-text&sr=1-1" },
+            { title: "All the Light We Cannot See", img: "https://m.media-amazon.com/images/I/81WY6M9XikL._UF894,1000_QL80_.jpg", link: "https://www.amazon.com/dp/B00DPM7TIG" },
+            { title: "The Nightingale", img: "https://m.media-amazon.com/images/I/914dNZ+lLjL._UF894,1000_QL80_.jpg", link: "https://www.amazon.com/Nightingale-Novel-Kristin-Hannah-ebook/dp/B00JO8PEN2/ref=sr_1_1?crid=2PIJA1LYS05YH&dib=eyJ2IjoiMSJ9.ppRhybooN78R71ba7qzt-8Gjh0aA3Pv0XdR1xKsiRe8b18C6UqaoaMUqp3j_Pg4slPe0rIYmOzWMzCW3m1zvcapgfplc2r8K1Bc9xp-CyoecTd-Gi_BCDdpwaDE1i0G9fT3vwFJ1qMFBLHj4w3gf7wUplrVnaIHRdZY-Y7GPXU6rdC9oUgJqWOhUnVNvXLLj6io4UW_m2wY_Au1kmm5UYpb7PizZo1GDzaPQSQGn6d8.7ebc5lS5Hr0-m8hFmLHhqgagW4Ii6kfhRL5NfWNkYLE&dib_tag=se&keywords=nightingale&qid=1753816207&s=digital-text&sprefix=nighti%2Cdigital-text%2C1153&sr=1-1" }
+          ]
+        },
+        {
+          title: "📘 Self-Help",
+          books: [
+            { title: "Think Like a Monk", img: "https://m.media-amazon.com/images/I/81GlTN6QQrL.jpg", link: "https://www.amazon.in/Think-Like-Monk-Jay-Shetty/dp/0008386595" },
+            { title: "Can't Hurt Me", img: "https://m.media-amazon.com/images/I/81YJFNc54lL._UF1000,1000_QL80_.jpg", link: "https://www.amazon.in/Cant-Hurt-Me-Master-Your-ebook/dp/B07H453KGH" }
+          ]
+        },
+        {
+          title: "🎭 Mood Based - Fun",
+          books: [
+            { title: "Bossypants", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1307825121i/9476337.jpg", link: "https://www.goodreads.com/book/show/9418327-bossypants" },
+            { title: "Good Omens", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1615552073i/12067.jpg", link: "https://www.goodreads.com/book/show/12067.Good_Omens" }
+          ]
+        },
+        {
+          title: "💭 Mood Based - Dreamy",
+          books: [
+            { title: "The Night Circus", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr1VSMUbOIcudd5rY-nycYoJg-sLZLldyKZA&s", link: "https://www.goodreads.com/book/show/9361589-the-night-circus" },
+            { title: "The Starless Sea", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1617715077i/43575115.jpg", link: "https://www.goodreads.com/book/show/43575115-the-starless-sea" }
+          ]
+        },
+        {
+          title: "🌑 Mood Based - Dark",
+          books: [
+            { title: "The Girl with the Dragon Tattoo", img: "https://m.media-amazon.com/images/I/71-ICZM7B4L._UF1000,1000_QL80_.jpg", link: "https://www.amazon.in/GIRL-DRAGON-TATTOO-Stieg-Larsson/dp/0307949486" },
+            { title: "Sharp Objects", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1475695315i/18045891.jpg", link: "https://www.goodreads.com/book/show/18045891-sharp-objects" }
+          ]
+        },
+        {
+          title: "🧠 Mood Based - Emotional",
+          books: [
+            { title: "A Man Called Ove", img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1405259930i/18774964.jpg", link: "https://www.goodreads.com/book/show/18774964-a-man-called-ove" },
+            { title: "The Fault in Our Stars", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtgfVDQfsudGZMz9EKsv_6bPeO1Yw70TCAuw&s", link: "https://www.amazon.com/dp/B005ZOBNOI" }
+          ]
+        },
+        {
+          title: "🔥 Trending Now",
+          books: [
+            { title: "Fourth Wing", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyZtivnce1xcw2n9m8bX8Oa8Nx2-8cERaOxA&s", link: "https://www.amazon.com/Fourth-Wing-Empyrean-Book-1-ebook/dp/B0BGDM197Q/ref=sr_1_1?dib=eyJ2IjoiMSJ9.7nLyuuBrKxh5VkwHHzCSmimljI9SDzv9yfXnS6VII_5jwhhIA5kFyNDsHcoIOQ8VR_okpyZFdYKA9b4HV2tAp9g8p7boxeg5HcUijffqEy7LKFLdEaU4bRkOEoHS5vw4qjoFbeYsn1fn6AEBZsqd74GCK5yR0WVvsCd-kwwl2SPKHWEgtrMkeScKAtrGMJ-3t1zMNqb37Plu56j1JNCszKjkiZ6e8ljwflcYT_Kmy1Y.ybNnKM4R8Y1EMDuPnNY4vO3JtpHH9AuDrY8tmNL7B3I&dib_tag=se&keywords=fourth+wing&qid=1753812555&s=digital-text&sr=1-1" },
+            { title: "It Ends with Us", img: "https://m.media-amazon.com/images/I/71XEd-5VDhL._UF1000,1000_QL80_.jpg", link: "https://www.amazon.com/Ends-Us-Novel-Colleen-Hoover-ebook/dp/B0176M3U10/ref=sr_1_1?crid=3Q0RX47SK1YXH&dib=eyJ2IjoiMSJ9.s1ylvOWuqu60esJuHvy8SaRkJMJWPiPz-vOhVA_tsVXejgDzoKmlM1hIEYlgIUhd_xZ" },
+            { title: "Verity", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk16GckR5xdFyeaJ4E1EmEtS5q7LGwtklvaQ&s", link: "https://www.amazon.com/Verity-Colleen-Hoover/dp/1538724731" }
+          ]
+        },
+        {
+          title: "🎲 Surprise Pick",
+          books: [
+            { title: "The Alchemist", img: "https://m.media-amazon.com/images/I/81ioPZFMeUL._UF1000,1000_QL80_.jpg", link: "https://www.goodreads.com/book/show/18144590-the-alchemist" },
+            { title: "Dive into the Midnight Library", img: "https://www.lensofjen.org/wp-content/uploads/2021/05/Screen-Shot-2021-05-13-at-8.02.32-PM.jpg", link: "https://www.goodreads.com/book/show/52578297-the-midnight-library" }
+          ]
+        }
+      ];
+
+      const container = document.querySelector('.container');
+      sections.forEach(section => {
+        const div = document.createElement('div');
+        div.className = 'genre-section';
+        div.innerHTML = `<h2>${section.title}</h2><div class="book-grid">` +
+          section.books.map(book => `
+            <div class="book-item">
+              <a href="${book.link}" target="_blank">
+                <img src="${book.img}" alt="${book.title}" />
+                <div>${book.title}</div>
+              </a>
+            </div>`).join('') + '</div>';
+        container.appendChild(div);
+      });
+    </script>
+    <script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "0192cbb9-db6c-4406-8bd5-ecd96c9d8b56", // The ID of this integration.
+    region: "eu-de", // The region your integration is hosted in.
+    serviceInstanceID: "e4937a82-0390-4f8e-b62b-80f39af1d8d1", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+  </div>
+</body>
+</html>
